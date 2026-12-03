@@ -11,6 +11,7 @@
     --sidebar-width: 280px;
     --blue: #E3EFFB;
     --yellow: #FFE49B;
+    --dark-blue: #183B63;
 }
 
 * {
@@ -187,6 +188,7 @@ input:focus-visible {
         opacity: 0;
         transform: translateY(6px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -372,6 +374,49 @@ progress {
     font-size: 0.85rem;
 }
 
+/* SAVE PROGRESS */
+
+.save-button {
+    margin-top: 8px;
+}
+
+.save-status {
+    color: #28613D;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    margin-bottom: 0;
+    min-height: 20px;
+}
+
+/* PERSONAL GPA AND MCAT */
+
+.personal-scores {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 18px;
+    align-items: center;
+    max-width: 650px;
+}
+
+.personal-scores label {
+    font-weight: 600;
+    color: var(--garnet-dark);
+}
+
+.personal-scores input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--gray-border);
+    border-radius: 9px;
+    font-size: 1rem;
+    background: #FCFAF9;
+}
+
+.personal-scores input:focus {
+    border-color: var(--garnet);
+    outline: 2px solid #73000A20;
+}
+
 /* CHECKLISTS */
 
 .task {
@@ -397,6 +442,33 @@ progress {
     color: #62646D;
 }
 
+/* CUSTOM OTHER TASKS */
+
+.custom-task-entry {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.custom-task-entry input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--gray-border);
+    border-radius: 9px;
+    font-size: 0.95rem;
+}
+
+.custom-task-entry input:focus {
+    outline: 2px solid #73000A30;
+    border-color: var(--garnet);
+}
+
+.custom-task-entry .primary {
+    padding: 11px 18px;
+}
+
 /* MEDICAL SCHOOL DIRECTORY */
 
 .school-grid {
@@ -414,14 +486,53 @@ progress {
     border-radius: 14px;
     padding: 17px;
     background: #FCFAF9;
+    min-width: 0;
 }
 
 .school h3 {
     margin-top: 4px;
+    overflow-wrap: anywhere;
 }
 
 .school small {
     color: #62646D;
+}
+
+.school-location {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.school-stats {
+    background: var(--pink);
+    border-radius: 9px;
+    padding: 11px;
+    margin: 12px 0;
+}
+
+.school-stats p {
+    font-size: 0.88rem;
+    margin-bottom: 5px;
+}
+
+.school-stats p:last-child {
+    margin-bottom: 0;
+}
+
+.school h4 {
+    color: var(--garnet);
+    font-size: 0.95rem;
+    margin: 12px 0 4px;
+}
+
+.school .task {
+    font-size: 0.85rem;
+    padding: 9px 0;
+}
+
+.school .task input {
+    width: 17px;
+    height: 17px;
 }
 
 .school a {
@@ -461,6 +572,7 @@ select {
     border: 1px solid var(--gray-border);
     border-radius: 18px;
     padding: 18px;
+    min-width: 0;
 }
 
 .month h3 {
@@ -512,13 +624,48 @@ select {
     box-shadow: inset 0 0 0 2px #956300;
 }
 
+/* Milestones automatically change color after their dates pass. */
+
+.past-event {
+    background: var(--dark-blue);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.past-event:hover,
+.past-event:focus-visible {
+    background: #102B49;
+    box-shadow: inset 0 0 0 2px #7EA7D2;
+}
+
+/* Single instruction box at top of calendar */
+
+.calendar-instruction {
+    display: inline-block;
+    background: var(--yellow);
+    color: #493400;
+    padding: 11px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    margin: 5px 0 16px;
+}
+
+/* Hover information popup */
+
 .event-detail {
     margin-top: 12px;
     background: #FFF6DD;
-    padding: 12px;
+    color: #493400;
+    padding: 13px;
     border-radius: 10px;
     font-size: 0.85rem;
-    min-height: 80px;
+    border-left: 4px solid #D7AB77;
+    animation: fadeIn 0.15s ease;
+}
+
+.event-detail[hidden] {
+    display: none;
 }
 
 .legend {
@@ -537,6 +684,10 @@ select {
     background: var(--yellow);
 }
 
+.dark-blue {
+    background: var(--dark-blue);
+}
+
 /* RESOURCE GUIDE */
 
 .resource-card a {
@@ -544,6 +695,8 @@ select {
     padding: 9px 0;
     border-bottom: 1px solid #EEEEEE;
 }
+
+/* FOOTER */
 
 .footer {
     background: white;
@@ -630,10 +783,28 @@ select {
     .footer {
         padding: 16px;
     }
+
+    .personal-scores {
+        grid-template-columns: 1fr;
+    }
+
+    .custom-task-entry {
+        flex-wrap: wrap;
+    }
+
+    .custom-task-entry input {
+        flex-basis: 100%;
+    }
+
+    .custom-task-entry .primary {
+        width: 100%;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
         animation: none !important;
         transition: none !important;
     }
